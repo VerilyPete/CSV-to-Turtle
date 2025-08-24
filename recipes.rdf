@@ -1,0 +1,333 @@
+# Recipe Knowledge Graph - Sample Data in Turtle format
+# Save this as recipes.ttl
+
+@prefix recipe: <http://example.org/recipes/> .
+@prefix ingredient: <http://example.org/ingredients/> .
+@prefix method: <http://example.org/methods/> .
+@prefix cuisine: <http://example.org/cuisines/> .
+@prefix diet: <http://example.org/dietary/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# Define classes
+recipe:Recipe a rdfs:Class ;
+    rdfs:label "Recipe" .
+
+recipe:Ingredient a rdfs:Class ;
+    rdfs:label "Ingredient" .
+
+recipe:CookingMethod a rdfs:Class ;
+    rdfs:label "Cooking Method" .
+
+recipe:Cuisine a rdfs:Class ;
+    rdfs:label "Cuisine" .
+
+recipe:DietaryRestriction a rdfs:Class ;
+    rdfs:label "Dietary Restriction" .
+
+# Define properties
+recipe:hasIngredient a rdf:Property ;
+    rdfs:label "has ingredient" .
+
+recipe:quantity a rdf:Property ;
+    rdfs:label "quantity" .
+
+recipe:cookingTime a rdf:Property ;
+    rdfs:label "cooking time in minutes" .
+
+recipe:prepTime a rdf:Property ;
+    rdfs:label "prep time in minutes" .
+
+recipe:serves a rdf:Property ;
+    rdfs:label "serves" .
+
+recipe:difficulty a rdf:Property ;
+    rdfs:label "difficulty" .
+
+recipe:usesMethod a rdf:Property ;
+    rdfs:label "uses cooking method" .
+
+recipe:belongsToCuisine a rdf:Property ;
+    rdfs:label "belongs to cuisine" .
+
+recipe:suitableFor a rdf:Property ;
+    rdfs:label "suitable for dietary restriction" .
+
+recipe:calories a rdf:Property ;
+    rdfs:label "calories per serving" .
+
+# Ingredients
+ingredient:chicken a recipe:Ingredient ;
+    rdfs:label "Chicken" ;
+    recipe:category "Protein" .
+
+ingredient:tomato a recipe:Ingredient ;
+    rdfs:label "Tomato" ;
+    recipe:category "Vegetable" .
+
+ingredient:onion a recipe:Ingredient ;
+    rdfs:label "Onion" ;
+    recipe:category "Vegetable" .
+
+ingredient:garlic a recipe:Ingredient ;
+    rdfs:label "Garlic" ;
+    recipe:category "Vegetable" .
+
+ingredient:pasta a recipe:Ingredient ;
+    rdfs:label "Pasta" ;
+    recipe:category "Grain" .
+
+ingredient:olive_oil a recipe:Ingredient ;
+    rdfs:label "Olive Oil" ;
+    recipe:category "Fat" .
+
+ingredient:basil a recipe:Ingredient ;
+    rdfs:label "Fresh Basil" ;
+    recipe:category "Herb" .
+
+ingredient:parmesan a recipe:Ingredient ;
+    rdfs:label "Parmesan Cheese" ;
+    recipe:category "Dairy" .
+
+ingredient:eggs a recipe:Ingredient ;
+    rdfs:label "Eggs" ;
+    recipe:category "Protein" .
+
+ingredient:flour a recipe:Ingredient ;
+    rdfs:label "All-Purpose Flour" ;
+    recipe:category "Grain" .
+
+ingredient:milk a recipe:Ingredient ;
+    rdfs:label "Milk" ;
+    recipe:category "Dairy" .
+
+ingredient:butter a recipe:Ingredient ;
+    rdfs:label "Butter" ;
+    recipe:category "Fat" .
+
+ingredient:spinach a recipe:Ingredient ;
+    rdfs:label "Spinach" ;
+    recipe:category "Vegetable" .
+
+ingredient:mushrooms a recipe:Ingredient ;
+    rdfs:label "Mushrooms" ;
+    recipe:category "Vegetable" .
+
+ingredient:bell_pepper a recipe:Ingredient ;
+    rdfs:label "Bell Pepper" ;
+    recipe:category "Vegetable" .
+
+# Cooking Methods
+method:saute a recipe:CookingMethod ;
+    rdfs:label "Sauté" .
+
+method:boil a recipe:CookingMethod ;
+    rdfs:label "Boil" .
+
+method:bake a recipe:CookingMethod ;
+    rdfs:label "Bake" .
+
+method:simmer a recipe:CookingMethod ;
+    rdfs:label "Simmer" .
+
+method:pan_fry a recipe:CookingMethod ;
+    rdfs:label "Pan Fry" .
+
+# Cuisines
+cuisine:italian a recipe:Cuisine ;
+    rdfs:label "Italian" .
+
+cuisine:american a recipe:Cuisine ;
+    rdfs:label "American" .
+
+cuisine:mediterranean a recipe:Cuisine ;
+    rdfs:label "Mediterranean" .
+
+# Dietary Restrictions
+diet:vegetarian a recipe:DietaryRestriction ;
+    rdfs:label "Vegetarian" .
+
+diet:gluten_free a recipe:DietaryRestriction ;
+    rdfs:label "Gluten Free" .
+
+diet:low_carb a recipe:DietaryRestriction ;
+    rdfs:label "Low Carb" .
+
+# Recipes
+recipe:chicken_pasta a recipe:Recipe ;
+    rdfs:label "Chicken Pasta with Tomatoes" ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:chicken ;
+        recipe:quantity "2 chicken breasts"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:pasta ;
+        recipe:quantity "8 oz"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:tomato ;
+        recipe:quantity "3 large tomatoes"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:onion ;
+        recipe:quantity "1 medium onion"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:garlic ;
+        recipe:quantity "3 cloves"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:olive_oil ;
+        recipe:quantity "2 tbsp"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:basil ;
+        recipe:quantity "1/4 cup"
+    ] ;
+    recipe:cookingTime 25 ;
+    recipe:prepTime 15 ;
+    recipe:serves 4 ;
+    recipe:difficulty "Medium" ;
+    recipe:calories 450 ;
+    recipe:usesMethod method:saute ;
+    recipe:usesMethod method:boil ;
+    recipe:usesMethod method:simmer ;
+    recipe:belongsToCuisine cuisine:italian .
+
+recipe:mushroom_omelet a recipe:Recipe ;
+    rdfs:label "Mushroom Spinach Omelet" ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:eggs ;
+        recipe:quantity "3 eggs"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:mushrooms ;
+        recipe:quantity "1/2 cup sliced"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:spinach ;
+        recipe:quantity "1 cup fresh"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:butter ;
+        recipe:quantity "1 tbsp"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:olive_oil ;
+        recipe:quantity "1 tsp"
+    ] ;
+    recipe:cookingTime 8 ;
+    recipe:prepTime 5 ;
+    recipe:serves 1 ;
+    recipe:difficulty "Easy" ;
+    recipe:calories 280 ;
+    recipe:usesMethod method:saute ;
+    recipe:usesMethod method:pan_fry ;
+    recipe:belongsToCuisine cuisine:american ;
+    recipe:suitableFor diet:vegetarian ;
+    recipe:suitableFor diet:gluten_free ;
+    recipe:suitableFor diet:low_carb .
+
+recipe:vegetable_pasta a recipe:Recipe ;
+    rdfs:label "Mediterranean Vegetable Pasta" ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:pasta ;
+        recipe:quantity "12 oz"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:bell_pepper ;
+        recipe:quantity "2 bell peppers"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:tomato ;
+        recipe:quantity "2 large tomatoes"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:onion ;
+        recipe:quantity "1 medium onion"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:garlic ;
+        recipe:quantity "4 cloves"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:olive_oil ;
+        recipe:quantity "3 tbsp"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:basil ;
+        recipe:quantity "1/2 cup"
+    ] ;
+    recipe:cookingTime 20 ;
+    recipe:prepTime 15 ;
+    recipe:serves 6 ;
+    recipe:difficulty "Easy" ;
+    recipe:calories 320 ;
+    recipe:usesMethod method:saute ;
+    recipe:usesMethod method:boil ;
+    recipe:belongsToCuisine cuisine:mediterranean ;
+    recipe:suitableFor diet:vegetarian .
+
+recipe:garlic_chicken a recipe:Recipe ;
+    rdfs:label "Simple Garlic Chicken" ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:chicken ;
+        recipe:quantity "4 chicken thighs"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:garlic ;
+        recipe:quantity "6 cloves"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:olive_oil ;
+        recipe:quantity "2 tbsp"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:butter ;
+        recipe:quantity "1 tbsp"
+    ] ;
+    recipe:cookingTime 30 ;
+    recipe:prepTime 10 ;
+    recipe:serves 4 ;
+    recipe:difficulty "Easy" ;
+    recipe:calories 380 ;
+    recipe:usesMethod method:bake ;
+    recipe:belongsToCuisine cuisine:mediterranean ;
+    recipe:suitableFor diet:gluten_free ;
+    recipe:suitableFor diet:low_carb .
+
+recipe:spinach_pasta a recipe:Recipe ;
+    rdfs:label "Creamy Spinach Pasta" ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:pasta ;
+        recipe:quantity "10 oz"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:spinach ;
+        recipe:quantity "4 cups fresh"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:garlic ;
+        recipe:quantity "3 cloves"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:parmesan ;
+        recipe:quantity "1/2 cup grated"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:olive_oil ;
+        recipe:quantity "2 tbsp"
+    ] ;
+    recipe:hasIngredient [
+        recipe:ingredient ingredient:butter ;
+        recipe:quantity "2 tbsp"
+    ] ;
+    recipe:cookingTime 15 ;
+    recipe:prepTime 10 ;
+    recipe:serves 4 ;
+    recipe:difficulty "Easy" ;
+    recipe:calories 420 ;
+    recipe:usesMethod method:saute ;
+    recipe:usesMethod method:boil ;
+    recipe:belongsToCuisine cuisine:italian ;
+    recipe:suitableFor diet:vegetarian .
